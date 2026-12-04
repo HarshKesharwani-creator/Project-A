@@ -1,0 +1,40 @@
+#core-nav {
+  position: fixed;
+  bottom: max(28px, env(safe-area-inset-bottom, 28px));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  z-index: 3;
+}
+
+.core-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background-color: rgba(240, 240, 240, 0.34);
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 0 0 rgba(240, 240, 240, 0);
+  transition: opacity 0.75s ease, transform 0.35s ease, box-shadow 0.55s ease, background-color 0.45s ease;
+}
+
+.core-dot.core-dot-unlocked {
+  opacity: 0.78;
+  pointer-events: auto;
+  cursor: pointer;
+  background-color: rgba(240, 240, 240, 0.72);
+  box-shadow: 0 0 7px rgba(240, 240, 240, 0.52), 0 0 14px rgba(255, 183, 197, 0.25);
+}
+
+.core-dot.core-dot-active {
+  opacity: 1;
+  pointer-events: auto;
+  background-color: #f0f0f0;
+  box-shadow: 0 0 9px rgba(240, 240, 240, 0.92), 0 0 20px rgba(240, 240, 240, 0.48);
+  transform: scale(1.18);
+}

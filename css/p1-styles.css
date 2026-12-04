@@ -1,0 +1,173 @@
+#p1-1-hint {
+  position: absolute;
+  top: var(--p1-1-hint-top, calc(46% + 128px));
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: "Courier New", Courier, monospace;
+  font-size: clamp(0.8rem, 2.6vw, 0.95rem);
+  letter-spacing: 0.16em;
+  color: rgba(240, 240, 240, 0.85);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  animation: p1-1-hint-fade-in 0.9s ease 0.25s forwards, p1-1-hint-pulse 3.2s ease-in-out 1.15s infinite;
+  transition: opacity 0.45s ease;
+}
+
+#p1-1-hint.p1-1-hint-hidden {
+  animation: none;
+  opacity: 0;
+}
+
+@keyframes p1-1-hint-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.82;
+  }
+}
+
+@keyframes p1-1-hint-pulse {
+  0%,
+  100% {
+    opacity: 0.82;
+  }
+  50% {
+    opacity: 0.42;
+  }
+}
+
+#p1-2-prompt {
+  position: absolute;
+  top: max(48px, 10dvh);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(88vw, 480px);
+  padding: 0 16px;
+  text-align: center;
+  font-family: "Courier New", Courier, monospace;
+  font-size: clamp(0.84rem, 3vw, 1rem);
+  line-height: 1.55;
+  letter-spacing: 0.06em;
+  color: rgba(240, 240, 240, 0.92);
+  text-shadow: 0 0 10px rgba(240, 240, 240, 0.35);
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.55s ease;
+}
+
+#p1-2-prompt.p1-2-prompt-hidden {
+  opacity: 0;
+}
+
+.p1-2-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 3px;
+  vertical-align: text-bottom;
+  background-color: rgba(240, 240, 240, 0.88);
+  box-shadow: 0 0 8px rgba(240, 240, 240, 0.6);
+  animation: p1-2-cursor-blink 1s ease-in-out infinite;
+}
+
+@keyframes p1-2-cursor-blink {
+  0%,
+  45% {
+    opacity: 0.92;
+  }
+  55%,
+  100% {
+    opacity: 0.08;
+  }
+}
+
+#p1-5-prompt {
+  position: absolute;
+  top: var(--p1-5-prompt-top, calc(48% + 168px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(88vw, 480px);
+  max-width: min(88vw, 480px);
+  padding: 0 18px;
+  text-align: center;
+  font-family: "Courier New", Courier, monospace;
+  font-size: clamp(0.82rem, 2.7vw, 0.96rem);
+  line-height: 1.55;
+  letter-spacing: 0.04em;
+  overflow-wrap: break-word;
+  color: rgba(240, 240, 240, 0.9);
+  text-shadow: 0 0 10px rgba(255, 140, 165, 0.35);
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.55s ease;
+}
+
+#p1-5-prompt.p1-5-prompt-hidden {
+  opacity: 0;
+}
+
+.p1-5-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 3px;
+  vertical-align: text-bottom;
+  background-color: rgba(240, 240, 240, 0.88);
+  box-shadow: 0 0 8px rgba(240, 240, 240, 0.6);
+  animation: p1-2-cursor-blink 1s ease-in-out infinite;
+}
+
+#p1-5-accept-btn {
+  position: absolute;
+  top: var(--p1-5-btn-top, calc(48% + 206px));
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 110, 145, 0.52);
+  background: rgba(18, 12, 16, 0.85);
+  color: rgba(246, 236, 240, 0.95);
+  font-family: "Courier New", Courier, monospace;
+  font-size: clamp(0.76rem, 2.5vw, 0.86rem);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 0 14px rgba(255, 65, 110, 0.25), inset 0 0 10px rgba(255, 110, 145, 0.08);
+  transition: opacity 0.55s ease, transform 0.55s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+#p1-5-accept-btn.p1-5-btn-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+#p1-5-accept-btn.p1-5-btn-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(4px);
+}
+
+#p1-5-accept-btn:hover,
+#p1-5-accept-btn:focus-visible {
+  border-color: rgba(255, 165, 190, 0.9);
+  box-shadow: 0 0 20px rgba(255, 85, 130, 0.5), inset 0 0 12px rgba(255, 130, 165, 0.14);
+  outline: none;
+}
+
+.p1-5-btn-petal {
+  display: inline-block;
+  width: 6px;
+  height: 4px;
+  border-radius: 50% 50% 50% 0;
+  background: #ff6b8b;
+  box-shadow: 0 0 8px rgba(255, 80, 125, 0.9);
+  transform: rotate(-20deg);
+}
